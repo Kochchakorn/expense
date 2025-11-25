@@ -4,6 +4,7 @@ import '../services/firestore_service.dart';
 import '../models/transaction_model.dart';
 import '../models/category_model.dart';
 import '../models/wallet_model.dart';
+import '../utils/icon_helper.dart';
 
 class ReportsScreen extends StatefulWidget {
   const ReportsScreen({super.key});
@@ -179,12 +180,8 @@ class _ReportsScreenState extends State<ReportsScreen> {
 
   // ฟังก์ชันสำหรับไอคอนกระเป๋าแบบง่ายๆ
   IconData getWalletIcon(String iconStr) {
-    try {
-      return IconData(int.parse(iconStr), fontFamily: 'MaterialIcons');
-    } catch (e) {
-      return Icons.account_balance_wallet;
-    }
-  }
+  return IconHelper.getWalletIcon(iconStr);
+}
 
   // ช่วงวันที่แบบง่ายๆ
   (DateTime, DateTime) getDateRange() {
